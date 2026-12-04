@@ -427,20 +427,26 @@ const TARIFARIOS = {
   ]}
 };
 
+// Conceptos de nómina ACTUALIZADO (dic-2026)
+// Modalidad 2x2: 20 turnos mensuales por vigilante (10 diurnos + 10 nocturnos),
+// 12h por turno (8h ordinarias + 4h extras), 10 días descanso remunerado.
+// Hora ordinaria = SMMLV $1.750.905 / 240 = $7.295,44
+// Recargos: nocturno 35%, extra diurna 125%, extra nocturna 175%, dominical/festivo 80% (Ley 2466/2025)
 const CONCEPTOS_NOMINA = [
   { c:"Sueldo básico (SMMLV 2026)", v: 1750905 },
-  { c:"Auxilio de transporte", v: 249095 },
-  { c:"Recargo nocturno 35%", v: 145000 },
-  { c:"Dominicales 80% (Ley 2466/2025)", v: 118000 },
-  { c:"Horas extras diurnas 25%", v: 25000 },
-  { c:"Horas extras nocturnas 75%", v: 21279 },
-  { c:"Cesantías 8,33%", v: 271858 },
-  { c:"Intereses cesantías 1%", v: 32602 },
-  { c:"Prima de servicios 8,33%", v: 271858 },
-  { c:"Vacaciones 4,17%", v: 135868 },
-  { c:"Pensión 12% empleador", v: 210109 },
-  { c:"ARL Clase IV 4,35%", v: 76164 },
-  { c:"Caja compensación 4%", v: 80000 },
+  { c:"Auxilio de transporte (Decreto 0159/2026)", v: 249095 },
+  { c:"Recargo nocturno 35% (80h/mes)", v: 204272 },      // 80h × $7.295,44 × 35%
+  { c:"Horas extras diurnas 125% (40h/mes)", v: 364772 }, // 40h × $7.295,44 × 125%
+  { c:"Horas extras nocturnas 175% (40h/mes)", v: 510681 }, // 40h × $7.295,44 × 175%
+  { c:"Recargo dominicales 80% (~2.5 dom/mes - Ley 2466/2025)", v: 175091 }, // 30h × $7.295,44 × 80%
+  { c:"Recargo festivos 80% (~0.5 fest/mes)", v: 35018 },  // 6h × $7.295,44 × 80%
+  { c:"Cesantías 8,33% (sobre remuneración)", v: 274043 }, // $3.289.834 × 8,33%
+  { c:"Intereses cesantías 1%", v: 2740 },                 // Cesantías × 1%
+  { c:"Prima de servicios 8,33%", v: 274043 },             // $3.289.834 × 8,33%
+  { c:"Vacaciones 4,17% (sin aux tte)", v: 126800 },       // ($3.289.834 - $249.095) × 4,17%
+  { c:"Pensión 12% empleador", v: 364889 },                // ($3.040.739) × 12%
+  { c:"ARL Clase IV 4,35% (vig sin armas)", v: 132272 },   // ($3.040.739) × 4,35%
+  { c:"Caja compensación 4%", v: 121630 },                 // ($3.040.739) × 4%
   { c:"Salud (exonerado Ley 1819/2016)", v: 0 },
   { c:"ICBF (exonerado Ley 1819/2016)", v: 0 },
   { c:"SENA (exonerado Ley 1819/2016)", v: 0 }
